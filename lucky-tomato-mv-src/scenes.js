@@ -71,16 +71,15 @@ const S=(a,b,f,o={})=>SCENES.push(Object.assign({a,b,f},o));
 S(0,5.6,(t,u,p)=>{farm(t,{sky1:'#A9D2F2',sky2:'#FFE6C9',sy:600-ease(prog(t,0,4.2))*270,sx:1500,sr:84,rows:true,mtn:['#9CC4C8','#82B7A0','#6EAB84']});
  // birds drift across
  for(let i=0;i<5;i++){const bx=((t*60+i*400)%2400)-200,by=170+i*38+Math.sin(t*3+i)*14;ctx.strokeStyle=INKC;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bx-18,by);ctx.quadraticCurveTo(bx-8,by-14+Math.sin(t*12+i)*8,bx,by);ctx.quadraticCurveTo(bx+8,by-14+Math.sin(t*12+i)*8,bx+18,by);ctx.stroke()}
- // title: pops in at 0.3 s, holds, then slides up & fades (2.0–2.8 s) so the next label can take its place
- {const tin=prog(t,.25,.85),tout=prog(t,1.45,1.85);if(tin>0&&tout<1){ctx.save();ctx.globalAlpha=1-tout;ctx.translate(0,-tout*50);logo(960,300,1.0,tin,t);ctx.restore()}}
- // location tag: slides in as the title leaves
- {const q=back(prog(t,2.1,2.75)),qo=prog(t,5.0,5.5);if(q>0){ctx.save();ctx.globalAlpha=1-qo;ctx.translate(960,300);ctx.scale(q,q);
-   const txt='高雄・美濃';ctx.font=`900 92px ${FONT}`;ctx.save();ctx.letterSpacing='8px';const tw=ctx.measureText(txt).width;ctx.restore();const w=tw+250,h=156;
-   ctx.shadowColor='rgba(59,42,34,.28)';ctx.shadowBlur=26;ctx.shadowOffsetY=12;ctx.beginPath();rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=C.paper;ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=6;ctx.strokeStyle=INKC;ctx.stroke();
-   ctx.save();ctx.beginPath();rr(-w/2+8,-h/2+8,w-16,h/2-6,(h/2-6)/2);ctx.clip();const hg=ctx.createLinearGradient(0,-h/2,0,0);hg.addColorStop(0,'rgba(255,255,255,.75)');hg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=hg;ctx.fillRect(-w/2,-h/2,w,h/2);ctx.restore();
-   // pin
-   ctx.save();ctx.translate(-w/2+86,6+Math.sin(t*5)*4);ctx.beginPath();ctx.moveTo(0,52);ctx.bezierCurveTo(-44,6,-40,-46,0,-46);ctx.bezierCurveTo(40,-46,44,6,0,52);outl(C.tomato,6);ctx.beginPath();ctx.arc(0,-12,14,0,TAU);outl(C.paper,4);ctx.restore();
-   text(txt,52,4,{size:92,col:C.tomatoTx,stroke:false,w:900,sp:8});ctx.restore()}}
+ // title stays for the whole opening (pops in at 0.25 s, fades out 4.8–5.4 s); fixed at the top
+ {const tin=prog(t,.25,.85),tout=prog(t,4.8,5.4);if(tin>0&&tout<1){ctx.save();ctx.globalAlpha=1-tout;logo(960,190,1.0,tin,t,{rib:false});ctx.restore()}}
+ // location tag: small pill right under the title (does not compete with it), appears at 2.1 s
+ {const q=back(prog(t,2.1,2.7)),qo=prog(t,4.8,5.4);if(q>0){ctx.save();ctx.globalAlpha=1-qo;ctx.translate(960,352);ctx.scale(q,q);
+   const txt='高雄・美濃',SZ=54;ctx.font=`900 ${SZ}px ${FONT}`;ctx.save();ctx.letterSpacing='6px';const tw=ctx.measureText(txt).width;ctx.restore();const w=tw+160,h=92;
+   ctx.shadowColor='rgba(59,42,34,.26)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.beginPath();rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=C.paper;ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=5;ctx.strokeStyle=INKC;ctx.stroke();
+   ctx.save();ctx.beginPath();rr(-w/2+6,-h/2+6,w-12,h/2-4,(h/2-4)/2);ctx.clip();const hg=ctx.createLinearGradient(0,-h/2,0,0);hg.addColorStop(0,'rgba(255,255,255,.75)');hg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=hg;ctx.fillRect(-w/2,-h/2,w,h/2);ctx.restore();
+   ctx.save();ctx.translate(-w/2+52,4+Math.sin(t*5)*3);ctx.scale(.62,.62);ctx.beginPath();ctx.moveTo(0,52);ctx.bezierCurveTo(-44,6,-40,-46,0,-46);ctx.bezierCurveTo(40,-46,44,6,0,52);outl(C.tomato,7);ctx.beginPath();ctx.arc(0,-12,14,0,TAU);outl(C.paper,5);ctx.restore();
+   text(txt,32,3,{size:SZ,col:C.tomatoTx,stroke:false,w:900,sp:6});ctx.restore()}}
  // mascots wake up
  const wake=prog(t,3.4,3.9);mdance('red',640,GY+30,.9,t,{expr:wake>0?'happy':'smile',ph:0});mdance('orange',1180,GY+30,.9,t,{expr:wake>0?'happy':'smile',ph:1.5,flip:-1});
  if(t>.9&&t<3.5)text('Zzz',700,640,{size:56,col:'#5B6FB0',alpha:Math.min(prog(t,.9,1.2),1-prog(t,3.2,3.5)),stroke:false,w:900});
