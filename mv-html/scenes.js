@@ -28,9 +28,9 @@ SCENES.kneelDissolve = (c, P) => {
   c.fillStyle = 'rgba(12,16,26,.34)'; c.fillRect(0, 0, W, H);
   glow(c, 760, 470, 520, '236,242,250', .55);
   fog(c, .28, 300, 800, 12, 2);
-  const d = P.d ?? kf(G.u, [[0, 0], [.8, .03], [1.6, .3], [G.dur, .85]]), cx = 780, gy = 840;
+  const d = P.d ?? (P.calm ? kf(G.u, [[0, 0], [G.dur, .12]]) : kf(G.u, [[0, 0], [.8, .03], [1.6, .3], [G.dur, .85]])), cx = 780, gy = 840;
   const [fl, fc] = layer('fig', 1300, 900);
-  figKneel(layerCtxShift(fc, 650 - cx, 900 - 60 - gy), cx, gy, 1150, { wind: .6 });
+  figKneel(layerCtxShift(fc, 650 - cx, 900 - 60 - gy), cx, gy, 1150, { wind: .6, white: P.white ?? WA() });
   fc.setTransform(1, 0, 0, 1, 0, 0);
   const ox = cx - 650, oy = gy - 840;
   // 緞帶（絲線）
@@ -45,6 +45,7 @@ SCENES.kneelDissolve = (c, P) => {
 function layerCtxShift(fc, dx, dy) { fc.setTransform(1, 0, 0, 1, dx + 0, dy + 0); return fc; }
 
 SCENES.chorusNeedles = (c, P) => {
+  if (P.v === 1) return SCENES.needleMacro(c, { seed: P.seed || 1 }); if (P.v === 2) return SCENES.orbit(c, { rings: true }); if (P.v === 3) return SCENES.lookUp(c, { needles: true, rot: .1, moon: true }); if (P.v === 4) return SCENES.pierce(c, { kind: 'dress' }); if (P.v === 5) return SCENES.profileFace(c, { bf: 6, open: 1 });
   nave(c, { phase: (G.u * .05) % 1, n: 7, dark: 1.8 });
   c.fillStyle = 'rgba(8,10,18,.38)'; c.fillRect(0, 0, W, H);
   fog(c, .25, 200, 700, 10, 0);
@@ -75,29 +76,40 @@ SCENES.mirrorRoom = (c, P) => {
   figFront(c, mx, by - 20, 650, { white: 1, reach: rch });
   butterfly(c, mx + 140, 300 + Math.sin(G.t) * 20, 44, { white: true, speed: 7, seed: 2 });
   // 裂痕
-  const cr = ease(G.u / (G.dur * .8)), r = R(90), ox = mx - 20, oy = 520;
+  const cr = P.red ? ease((G.t - 244.8) / 1.8) : ease(G.u / (G.dur * .8)), r = R(90), ox = mx - 20, oy = 520;
   for (let i = 0; i < 13; i++) { const a = r() * TAU, len = (120 + r() * 360) * cr, pts = [[ox, oy]]; for (let k = 1; k <= 6; k++) pts.push([ox + Math.cos(a + (r() - .5) * .35) * len * k / 6, oy + Math.sin(a + (r() - .5) * .35) * len * k / 6]); pline(c, pts, { w: 1.4, a: .9, col: '250,252,255', seed: 810 + i, j: .8, passes: 1 }); pline(c, pts.map(p => [p[0] + 1.5, p[1] + 1.5]), { w: 1, a: .6, col: '20,24,34', seed: 830 + i, j: .8, passes: 1 }); }
   c.restore();
   pline(c, archPts(mx, by, hw, spring, apex, by + 30), { w: 2.4, a: .9, col: '8,10,16', seed: 840, j: 1.4 });
-  const fx = 470; figBack(c, fx, 990, 780, { wind: .3, white: 0 });
+  const fx = 470; figBack(c, fx, 990, 780, { wind: .3, white: P.red ? kf(G.t, [[246, 0], [252.6, .5]]) : 0 });
+  if (P.red) { const tip = kf(G.t, [[237.5, -80], [244.8, 500]]); thread(c, 1080, -60, 1080, tip - 420, { sag: 0, sway: 3, a: .9, col: '170,60,70', seed: 2900 }); needle(c, 1080, tip - 420, 1080, tip, { w: 5, seed: 2901, col: 'rgb(190,70,80)' }); }
   for (let i = 0; i < 4; i++) { const x = 1550 + i * 70, y0 = 160 + i * 40; thread(c, x, -20, x + 8, y0, { sag: 0, a: .5, seed: 850 + i }); needle(c, x + 8, y0, x + 12, y0 + 240, { w: 2.4, seed: 860 + i, a: .75 }); }
   fog(c, .2, 700, H, 14, 0); vignette(c, .85);
 };
 
 SCENES.bloodMoon = (c, P) => {
-  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgb(46,38,50)'); g.addColorStop(.55, 'rgb(112,86,96)'); g.addColorStop(1, 'rgb(28,24,32)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const bl = P.blood ?? kf(G.t, [[0, 0], [190.0, 0], [190.8, 1], [252, 1]]);
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mixc([40, 46, 62], [46, 38, 50], bl)); g.addColorStop(.55, mixc([110, 122, 142], [112, 86, 96], bl)); g.addColorStop(1, 'rgb(28,24,32)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   fog(c, .5, 120, 700, 9, 0); fog(c, .3, 300, 900, 15, 1);
-  moon(c, 1010, 360 + Math.sin(G.t * .3) * 4, 285, { blood: 1 });
+  moon(c, 1010, 360 + Math.sin(G.t * .3) * 4, 285, { blood: bl });
   fog(c, .28, 160, 640, 12, 2);
   const r = R(61); for (let i = 0; i < 3; i++) treeRec(c, 300 + i * 600 + 50, 930, (r() - .5) * .2, 170 + r() * 60, 7, r, 8);
-  branch(c, cubic([1920, 560], [1600, 600], [1250, 520], [760, 640], 30), 20);
-  branch(c, cubic([1380, 560], [1330, 480], [1380, 420], [1330, 360], 14), 9); branch(c, cubic([1000, 600], [960, 540], [900, 520], [850, 470], 14), 8);
-  crow(c, 1380, 553, 230, { seed: 1, ph: 0 }); crow(c, 1030, 612, 170, { flip: true, seed: 2, ph: 1 }); crow(c, 1640, 585, 130, { seed: 3, ph: 2 });
-  const fl = (G.t * .25) % 1, bx = 340 + fl * 1100, by = 210 + Math.sin(fl * 9) * 40;
-  c.save(); c.translate(bx, by); c.scale(1, 1); c.beginPath(); c.moveTo(-32, 0); c.quadraticCurveTo(-14, -18 * Math.sin(G.t * 9), 0, 0); c.quadraticCurveTo(14, -18 * Math.sin(G.t * 9), 32, 0); c.strokeStyle = 'rgb(10,12,16)'; c.lineWidth = 3; c.stroke(); c.restore();
+  if (G.t >= 186.6) for (let i = 0; i < 44; i++) { const q = R(3000 + i), t0 = 186.8 + q() * 3, g2 = ease((G.t - t0) / 1.4); if (g2 > 0) flowerSky(c, 80 + q() * 1760, 80 + q() * 520, 18 + 34 * q(), g2 * (.85 + .15 * Math.sin(G.t * 2 + i)), i % 3 ? 'rgba(236,230,236,.92)' : 'rgba(210,190,200,.9)'); }
+  if (G.t >= 190.2) {
+    branch(c, cubic([1920, 560], [1600, 600], [1250, 520], [760, 640], 30), 20);
+    branch(c, cubic([1380, 560], [1330, 480], [1380, 420], [1330, 360], 14), 9); branch(c, cubic([1000, 600], [960, 540], [900, 520], [850, 470], 14), 8);
+    crow(c, 1380, 553, 230, { seed: 1, ph: 0 }); crow(c, 1030, 612, 170, { flip: true, seed: 2, ph: 1 }); crow(c, 1640, 585, 130, { seed: 3, ph: 2 });
+    const fl = (G.t * .25) % 1, bx = 340 + fl * 1100, by = 210 + Math.sin(fl * 9) * 40;
+    c.save(); c.translate(bx, by); c.beginPath(); c.moveTo(-32, 0); c.quadraticCurveTo(-14, -18 * Math.sin(G.t * 9), 0, 0); c.quadraticCurveTo(14, -18 * Math.sin(G.t * 9), 32, 0); c.strokeStyle = 'rgb(10,12,16)'; c.lineWidth = 3; c.stroke(); c.restore();
+  }
   const hg = [[0, H], [0, 900], ...curvePts(u => [u * W, 920 + Math.sin(u * 7) * 22 + Math.sin(u * 19) * 8], 60), [W, H]];
   fillPoly(c, hg, 'rgb(14,15,20)'); pline(c, hg.slice(2, -1), { w: 2, a: .8, seed: 880, j: 1.4 });
-  figBack(c, 420, 990, 290, { wind: .6, white: .12 });
+  if (G.t >= 195.3 && G.t < 219) {                  // 影子們自地面甦醒，圍著火焰
+    const fa = kf(G.t, [[195.3, 0], [199, 1], [214, 1], [219, 0]]);
+    for (let i = 0; i < 14; i++) { const q = R(3100 + i), a = i * TAU / 14 + .2, x = 960 + Math.cos(a) * 620, gy = 960 + Math.sin(a) * 44, up = ease((G.t - 195.4 - q() * 5) / 1.5), bob = G.t > 204 ? G.p * 5 : 0; if (up > .02) { c.save(); c.globalAlpha = .9 * fa; figBack(c, x, gy + (1 - up) * 90 - bob, 150 + 90 * Math.sin(a) * .5 + 40, { wind: .1, white: 0, ph: i, rimA: 0 }); c.restore(); } }
+    flame(c, 960, 960, 260, fa); glow(c, 960, 840, 380, '230,180,130', .35 * fa);
+  }
+  const wx = P.walk === false ? 420 : kf(G.t, [[176.5, 200], [190.2, 760], [195.3, 760], [196, 420]]);
+  figBack(c, wx, 990, 290, { wind: .6, white: .12 });
   const rr = R(70); for (let i = 0; i < 46; i++) { const sx = rr() * W, sp = 40 + rr() * 60, x = (sx - G.t * sp * .6 + W * 4) % W, y = (rr() * H + G.t * sp) % H; lens(c, x, y, 14 + rr() * 22, 3 + rr() * 4, 1 + Math.sin(G.t + i) * .6, i % 4 ? `rgba(${INK},.8)` : 'rgba(210,214,222,.8)', .3 + rr() * .6); }
   fog(c, .25, 760, H, 16, 0); vignette(c, .8);
 };
