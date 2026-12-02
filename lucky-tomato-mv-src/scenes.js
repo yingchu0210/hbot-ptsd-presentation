@@ -98,7 +98,7 @@ S(9.5,12.73,(t,u,p)=>{farm(t,{sx:1560,sy:240,sr:70,vcol:[C.tomato]});
  const ripe=prog(u,.4,3);const col=(c)=>c;ctx.save();ctx.translate(1380,860);
  for(let k=0;k<3;k++){vine(-k*70,20,520-k*40,t+k,{n:6,r:26,col:[ripe>.6?C.tomato:'#a9d46a',ripe>.3?C.tomato:'#c7dc6a']})}ctx.restore();
  person('mom',{x:700,y:GY+20,s:.82,expr:u>1.2?'happy':'smile',aL:[0,'relaxed'],aR:[u>1?95:20,'wave'],tilt:Math.sin(t*2)*.04,bob:-pulse(t)*8});
- text('等…',900,260,{size:70,col:'#6a5a46',alpha:1-prog(u,1.8,2.4)});
+ 
  infoCard(1500,420,640,290,'玉女',['長橢球形・果皮薄','糖度可達 10 度以上'],prog(u,1.0,1.5),{col:C.tomato,rot:.03,ts:50,ls:42,lh:58,top:104});});
 // 2b dad waits
 S(12.73,15.45,(t,u,p)=>{farm(t,{sx:360,sy:240,sr:70,vcol:[C.orange]});
@@ -263,7 +263,7 @@ S(104.7,120.84,(t,u,p)=>{farm(t,{sky1:'#ff9a7a',sky2:'#ffe0a8',sx:960,sy:560+p*1
  dancer('dad',720,GY+20,.55,t,{ph:0});dancer('mom',910,GY+20,.55,t,{ph:1,expr:'happy'});dancer('girl',1100,GY+20,.55,t,{ph:2});mdance('red',1260,GY+30,.7,t,{expr:'happy'});mdance('orange',1410,GY+30,.7,t,{expr:'happy',flip:-1,ph:1});
  logo(960,160,.85,prog(u,.2,.9),t,{rib:'好運一直來'});
  const qp=back(prog(u,1.6,2.4));if(qp>0){const card=(cx,M,label,lc,l1)=>{ctx.save();ctx.translate(cx,640);ctx.scale(qp*.78,qp*.78);ctx.shadowColor='rgba(74,50,38,.25)';ctx.shadowBlur=16;ctx.beginPath();rr(-210,-300,420,560,26);outl('#fffdf4',5);ctx.shadowColor='transparent';text(label,0,-250,{size:36,col:lc,stroke:false,w:900,sp:1});const n=M.length,cell=290/n,ox=-145,oy=-195;ctx.fillStyle='#fff';ctx.fillRect(ox-12,oy-12,314,314);ctx.fillStyle='#1c1c1c';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(M[r][c])ctx.fillRect(ox+c*cell,oy+r*cell,cell+.6,cell+.6);text(l1,0,165,{size:30,stroke:false,w:700,col:INKT});ctx.restore()};
-  card(290,QR,'LINE 官方帳號訂購','#06a24a','lin.ee/NIcBKDs');card(1630,QR2,'追蹤 Facebook 粉專','#1877f2','好運來蕃茄園');}
+  card(290,QR,'LINE 官方帳號訂購','#06a24a','lin.ee/NIcBKDs');card(1630,QR2,'追蹤 Facebook 粉專','#1877f2','好運來番茄園');}
  const cr=0;if(cr>0){ctx.globalAlpha=cr*(1-dim);ctx.beginPath();rr(160,905,1600,130,26);ctx.fillStyle='rgba(255,250,236,.92)';ctx.fill();ctx.strokeStyle=INKC;ctx.lineWidth=4;ctx.stroke();ctx.globalAlpha=1;
-  ctx.globalAlpha=cr*(1-dim);text('資料來源：好運來蕃茄園 Facebook 粉專／自由時報（美濃橙蜜香）／聯合新聞網・農糧署（玉女小番茄）',960,950,{size:26,stroke:false});text('歌曲：〈好運來小番茄〉　插畫與動畫：Claude',960,1000,{size:26,stroke:false,col:'#7a6a56'});ctx.globalAlpha=1}
+  ctx.globalAlpha=cr*(1-dim);text('資料來源：好運來番茄園 Facebook 粉專／自由時報（美濃橙蜜香）／聯合新聞網・農糧署（玉女小番茄）',960,950,{size:26,stroke:false});text('歌曲：〈好運來小番茄〉　插畫與動畫：Claude',960,1000,{size:26,stroke:false,col:'#7a6a56'});ctx.globalAlpha=1}
  if(dim>0){ctx.fillStyle=`rgba(255,243,214,${dim})`;ctx.fillRect(0,0,W,H)}},{zoom:.0});
