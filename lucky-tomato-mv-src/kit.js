@@ -141,7 +141,7 @@ function carton(x,y,s,o={}){ctx.save();ctx.translate(x,y);ctx.scale(s,s);if(o.ro
  ctx.beginPath();rr(-150,-80,300,150,12);outl('#f7b39a',6);
  ctx.beginPath();ctx.moveTo(-150,-80);ctx.lineTo(-110,-130);ctx.lineTo(110,-130);ctx.lineTo(150,-80);ctx.closePath();outl('#f48f78',6);
  ctx.beginPath();rr(-110,-150,220,30,12);ctx.fillStyle='#ff9d85';ctx.fill();ctx.strokeStyle=INKC;ctx.lineWidth=6;ctx.stroke();
- text('美濃',-60,-30,{size:54,col:'#2e9e5b',stroke:'#fffbe9'});text('小番茄',50,-30,{size:46,col:'#f5a623',stroke:'#fffbe9'});text('LUSCIOUS TOMATO',0,28,{size:22,col:'#8a3d22',stroke:false});
+ text('好運來',-56,-32,{size:50,col:C.tomato,stroke:'#fffbe9'});text('小番茄',77,-30,{size:36,col:C.leafTx,stroke:'#fffbe9'});text('Lucky Tomato',0,26,{size:27,col:INKT,stroke:false,w:900,sp:2});
  for(let i=0;i<6;i++){tomatoDraw(-110+i*44,-104+(i%2)*6,18,i%2?'#E5473A':'#F59E2B',{rot:(i%2?.2:-.2)})}
  ctx.restore()}
 function phoneDraw(x,y,s,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.beginPath();rr(-48,-84,96,168,16);outl('#2b2b30',6);ctx.beginPath();rr(-38,-68,76,132,8);ctx.fillStyle='#06c755';ctx.fill();text('LINE',0,-12,{size:28,col:'#fff',stroke:false});heart(0,22,14,'#fff');ctx.restore()}
