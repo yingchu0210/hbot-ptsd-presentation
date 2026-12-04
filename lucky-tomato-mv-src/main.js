@@ -15,6 +15,7 @@ function lyricsOverlay(t){let cur=null;for(const l of TIMING.lyrics){if(t>=l.s-.
  ctx.fillStyle=INKT;ctx.fillText(cur.t,x0,ty);
  ctx.save();ctx.beginPath();ctx.rect(x0-10,py,(w+20)*p,ph);ctx.clip();ctx.fillStyle=C.tomatoTx;ctx.fillText(cur.t,x0,ty);ctx.restore();
  ctx.restore()}
+function watermark(t){const L=IMG.logo;if(!L)return;const w=170,h=w*L.height/L.width,x=26,y=22;ctx.save();ctx.globalAlpha=.88;ctx.drawImage(L,x,y,w,h);ctx.restore()}
 function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#fff3d6';ctx.fillRect(0,0,W,H);
  let sc=SCENES[SCENES.length-1];for(const s of SCENES){if(t>=s.a&&t<s.b){sc=s;break}}
  const u=t-sc.a,p=cl(u/(sc.b-sc.a));ctx.save();
@@ -24,7 +25,7 @@ function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle
  sc.f(t,u,p);ctx.restore();
  if(iris){const R=easeOut(u/.4)*1250;ctx.strokeStyle='#FFF6E0';ctx.lineWidth=16;ctx.beginPath();ctx.arc(W/2,H/2,R,0,TAU);ctx.stroke()}
  ctx.globalAlpha=.55;ctx.drawImage(grain,0,0);ctx.globalAlpha=1;
- lyricsOverlay(t);
+ lyricsOverlay(t);watermark(t);
  if(t<.35){ctx.fillStyle=`rgba(255,243,214,${1-t/.35})`;ctx.fillRect(0,0,W,H)}
  if(t>119.8){ctx.fillStyle=`rgba(255,243,214,${cl((t-119.8)/1.0)})`;ctx.fillRect(0,0,W,H)}}
-(async()=>{BEATS=TIMING.beats;await loadSprites();await loadRig();await Promise.all([['kcal','badge_kcal.png'],['tw','taiwan_map.png']].map(([k,f])=>new Promise(res=>{const im=new Image();im.onload=()=>{IMG[k]=im;res()};im.onerror=()=>res();im.src=f})));window.person=personRig;window.render=render;window.READY=true})();
+(async()=>{BEATS=TIMING.beats;await loadSprites();await loadRig();await Promise.all([['kcal','badge_kcal.png'],['tw','taiwan_map.png'],['logo','logo_mark.png']].map(([k,f])=>new Promise(res=>{const im=new Image();im.onload=()=>{IMG[k]=im;res()};im.onerror=()=>res();im.src=f})));window.person=personRig;window.render=render;window.READY=true})();
